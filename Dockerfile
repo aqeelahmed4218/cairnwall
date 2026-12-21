@@ -4,11 +4,15 @@
 
 # --- Stage 1: Caddy with the Coraza WAF plugin (embeds the OWASP Core Rule Set) ----------------
 FROM caddy:2-builder AS caddy
-RUN xcaddy build --with github.com/corazawaf/coraza-caddy/v2
+# The builder grants the binary cap_net_bind_service (file capability). Hosts that run containers
+# without that capability (e.g. Render) then refuse to exec it ("Operation not permitted"). We only
+# listen on high ports, so write a plain copy without extended attributes.
+RUN xcaddy build --with github.com/corazawaf/coraza-caddy/v2 \
+ && cat /usr/bin/caddy > /caddy && chmod 0755 /caddy
 
 # --- Stage 2: runtime ------------------------------------------------------------------------
 FROM python:3.12-slim
-COPY --from=caddy /usr/bin/caddy /usr/local/bin/caddy
+COPY --from=caddy /caddy /usr/local/bin/caddy
 WORKDIR /app
 COPY index.html ./
 COPY assets ./assets
@@ -33,6 +37,8 @@ RUN useradd --system --uid 10001 cairnwall \
  && chown -R cairnwall /data /app/engine/waf/generated \
  && caddy list-modules | grep -q http.handlers.waf
 USER cairnwall
+# Fail the build (not the deploy) if the unprivileged user cannot run Caddy.
+RUN caddy version
 VOLUME ["/data"]
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s \
