@@ -1,0 +1,8 @@
+# Static console only (simulated demo + Live Engine pages that show "not connected").
+# The real WAF engine cannot run on Netlify: deploy it with the Dockerfile (Render / Fly.io).
+[build]
+  command = "python3 scripts/build_static.py"
+  publish = "dist"
+
+# Security headers are written to dist/_headers by the build script, so they also apply to
+# drag-and-drop deploys of dist/. Hash routing means no redirect rules are needed.

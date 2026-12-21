@@ -1,0 +1,10 @@
+bin/
+data/
+dist/
+engine/waf/generated/
+**/__pycache__/
+*.pyc
+.claude/
+.git/
+docs/
+archive/

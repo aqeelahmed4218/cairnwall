@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Cairnwall Design Tokens
+   Brand: slate "granite" neutrals + lichen-teal accent + waymark violet for AI.
+   Chart series & status colours follow a CVD-validated reference palette.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* --- Typography --- */
+  --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, monospace;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-base: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 26px;
+  --fs-3xl: 34px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --lh-tight: 1.2;
+  --lh-base: 1.5;
+
+  /* --- Spacing (4px grid) --- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px;
+
+  /* --- Radii & elevation --- */
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-full: 999px;
+  --shadow-1: 0 1px 2px rgba(16, 24, 40, .05);
+  --shadow-2: 0 4px 12px rgba(16, 24, 40, .08), 0 1px 3px rgba(16, 24, 40, .06);
+  --shadow-3: 0 18px 48px rgba(16, 24, 40, .18), 0 4px 12px rgba(16, 24, 40, .08);
+
+  /* --- Motion --- */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 320ms;
+
+  /* --- Layout --- */
+  --sidebar-w: 248px;
+  --sidebar-w-collapsed: 64px;
+  --topbar-h: 56px;
+
+  /* --- Surfaces & ink (light) --- */
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #f2f4f7;
+  --surface-3: #e9ecf1;
+  --surface-sunken: #eef0f4;
+  --border: rgba(15, 23, 42, .10);
+  --border-strong: rgba(15, 23, 42, .18);
+  --text: #161a21;
+  --text-2: #555d6c;
+  --text-3: #7c8494;
+  --text-inverse: #ffffff;
+  --grid: #e7e9ee;
+  --axis: #c2c6ce;
+  --overlay: rgba(12, 15, 20, .45);
+
+  /* --- Brand --- */
+  --brand-granite: #2b313b;
+  --accent: #1f7a6d;          /* Lichen 600 — 5.3:1 on white */
+  --accent-hover: #17655a;
+  --accent-soft: #e2f1ee;
+  --accent-ink: #145a50;
+  --focus: #1f7a6d;
+
+  /* --- AI (Waymark) — always distinct from confirmed findings --- */
+  --ai: #6a4ce2;
+  --ai-soft: #efebfc;
+  --ai-ink: #4f35bd;
+
+  /* --- Status (fixed, always paired with icon + label) --- */
+  --good: #0aac23;
+  --good-ink: #006c10;
+  --good-soft: #e5f6e8;
+  --warning: #fbb315;
+  --warning-ink: #8a5a00;
+  --warning-soft: #fff5dc;
+  --serious: #f18a59;
+  --serious-ink: #a54a1c;
+  --serious-soft: #fdece3;
+  --critical: #dc3c3d;
+  --critical-ink: #b32728;
+  --critical-soft: #fbe7e7;
+  --info: #257de0;
+  --info-ink: #1b64be;
+  --info-soft: #e6f0fc;
+  --neutral-soft: #eceef2;
+
+  /* --- Categorical series (fixed order, never cycled) --- */
+  --s1: #257de0; /* blue    */
+  --s2: #f47230; /* orange  */
+  --s3: #00b894; /* aqua    */
+  --s4: #f2a600; /* yellow  */
+  --s5: #ee7fac; /* magenta */
+  --s6: #008a17; /* green   */
+  --s7: #6a4ce2; /* violet  */
+  --s8: #ec4647; /* red     */
+
+  /* --- Sequential (blue) --- */
+  --q1: #cce3fd; --q2: #9dc8f7; --q3: #6aabf1; --q4: #338ced; --q5: #2370cd; --q6: #1757ac; --q7: #0e3d7e;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0b0d11;
+  --surface: #13161b;
+  --surface-2: #191d24;
+  --surface-3: #222731;
+  --surface-sunken: #0f1216;
+  --border: rgba(255, 255, 255, .08);
+  --border-strong: rgba(255, 255, 255, .16);
+  --text: #e9ebef;
+  --text-2: #a4abb8;
+  --text-3: #727a89;
+  --text-inverse: #0b0d11;
+  --grid: #262b33;
+  --axis: #474d57;
+  --overlay: rgba(0, 0, 0, .6);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-2: 0 6px 16px rgba(0, 0, 0, .45);
+  --shadow-3: 0 20px 56px rgba(0, 0, 0, .6);
+
+  --brand-granite: #d9dde4;
+  --accent: #3fb8a5;
+  --accent-hover: #5ccab8;
+  --accent-soft: rgba(63, 184, 165, .14);
+  --accent-ink: #6fd3c2;
+  --focus: #5ccab8;
+
+  --ai: #9887ef;
+  --ai-soft: rgba(152, 135, 239, .15);
+  --ai-ink: #b6a9f5;
+
+  --good: #0aac23;
+  --good-ink: #53c556;
+  --good-soft: rgba(10, 172, 35, .14);
+  --warning: #fbb315;
+  --warning-ink: #fbc24a;
+  --warning-soft: rgba(251, 179, 21, .13);
+  --serious: #f18a59;
+  --serious-ink: #f5a47d;
+  --serious-soft: rgba(241, 138, 89, .14);
+  --critical: #dc3c3d;
+  --critical-ink: #f07172;
+  --critical-soft: rgba(220, 60, 61, .16);
+  --info: #338ced;
+  --info-ink: #6aabf1;
+  --info-soft: rgba(51, 140, 237, .15);
+  --neutral-soft: rgba(255, 255, 255, .07);
+
+  --s1: #338ced;
+  --s2: #e76624;
+  --s3: #00a888;
+  --s4: #d28e05;
+  --s5: #e24d8b;
+  --s6: #0aac23;
+  --s7: #9887ef;
+  --s8: #eb6263;
+
+  --q1: #0e3d7e; --q2: #0f4a96; --q3: #1757ac; --q4: #2370cd; --q5: #338ced; --q6: #6aabf1; --q7: #b6d5f8;
+}
+
+:root[data-density="compact"] {
+  --fs-base: 12.5px;
+  --sp-4: 12px;
+  --sp-5: 16px;
+  --sp-6: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; --dur-slow: 0ms; }
+}

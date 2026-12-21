@@ -1,0 +1,18 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Deploy: push this folder to GitHub, then Render dashboard -> New -> Blueprint -> pick the repo.
+services:
+  - type: web
+    name: cairnwall
+    runtime: docker
+    plan: free            # free plan: sleeps when idle and has no persistent disk (data resets on restart)
+    healthCheckPath: /healthz
+    envVars:
+      - key: CAIRNWALL_ADMIN_PASSWORD
+        sync: false        # Render asks you for this value; it protects /cairnwall/
+      - key: CAIRNWALL_ADMIN_USER
+        value: admin
+    # For persistent events, labels and retrained models, use a paid instance type and uncomment:
+    # disk:
+    #   name: cairnwall-data
+    #   mountPath: /data
+    #   sizeGB: 1

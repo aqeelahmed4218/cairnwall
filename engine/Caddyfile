@@ -1,0 +1,77 @@
+# Cairnwall edge: Caddy + Coraza WAF + OWASP Core Rule Set + Cairnwall ML.
+#
+# Request path:  client -> strip internal headers -> forward_auth (Cairnwall ML score, IP lists)
+#                -> Coraza (CRS + Cairnwall ML rule + learned rules) -> protected application
+#
+# Environment (set by server/run.py or the container):
+#   PORT                      listen port (default 8080)
+#   CAIRNWALL_WAF_DIR         directory containing generated/*.conf
+#   CAIRNWALL_UPSTREAM        protected application (default 127.0.0.1:9100)
+#   CAIRNWALL_API_PORT        control plane port (default 9000)
+#   CAIRNWALL_ADMIN_USER/HASH console basic-auth credentials (bcrypt hash)
+#   CAIRNWALL_TRUSTED_PROXIES CIDRs of load balancers in front of Caddy (default: private ranges)
+
+{
+	admin 127.0.0.1:2019
+	servers {
+		trusted_proxies static {$CAIRNWALL_TRUSTED_PROXIES:private_ranges}
+		# Read the client address right-to-left so a client cannot spoof it with its own X-Forwarded-For.
+		trusted_proxies_strict
+		client_ip_headers {$CAIRNWALL_CLIENT_IP_HEADER:X-Forwarded-For}
+	}
+}
+
+:{$PORT:8080} {
+	# Never trust these from a client: only the control plane may set them.
+	request_header -X-Cairnwall-Ml-Score
+	request_header -X-Cairnwall-Ml-Class
+	request_header -X-Cairnwall-Req-Id
+	request_header -X-Cairnwall-Allow
+	request_header -X-Cairnwall-User
+	request_header -X-Cairnwall-Client-Ip
+
+	handle /healthz {
+		respond "ok" 200
+	}
+
+	redir /cairnwall /cairnwall/
+	handle_path /cairnwall/* {
+		basic_auth {
+			{$CAIRNWALL_ADMIN_USER:admin} {$CAIRNWALL_ADMIN_HASH}
+		}
+		reverse_proxy 127.0.0.1:{$CAIRNWALL_API_PORT:9000} {
+			header_up X-Cairnwall-User {http.auth.user.id}
+		}
+	}
+
+	handle {
+		route {
+			forward_auth 127.0.0.1:{$CAIRNWALL_API_PORT:9000} {
+				uri /ml/check
+				header_up X-Cairnwall-Client-Ip {client_ip}
+				copy_headers X-Cairnwall-Ml-Score X-Cairnwall-Ml-Class X-Cairnwall-Req-Id X-Cairnwall-Allow
+			}
+			coraza_waf {
+				load_owasp_crs
+				directives `
+					Include @coraza.conf-recommended
+					Include {$CAIRNWALL_WAF_DIR}/generated/base.conf
+					Include @crs-setup.conf.example
+					Include {$CAIRNWALL_WAF_DIR}/generated/tuning.conf
+					Include {$CAIRNWALL_WAF_DIR}/generated/before-crs.conf
+					Include @owasp_crs/*.conf
+					Include {$CAIRNWALL_WAF_DIR}/generated/after-crs.conf
+				`
+			}
+			reverse_proxy {$CAIRNWALL_UPSTREAM:127.0.0.1:9100}
+		}
+	}
+
+	handle_errors {
+		@blocked expression {err.status_code} == 403
+		handle @blocked {
+			header Content-Type "text/html; charset=utf-8"
+			respond `<!doctype html><html><head><meta charset="utf-8"><title>Request blocked</title></head><body style="font-family:system-ui,sans-serif;background:#f5f6f8;color:#161a21;display:grid;place-items:center;min-height:90vh"><div style="max-width:520px;background:#fff;border:1px solid #dde1e7;border-radius:12px;padding:32px"><h1 style="font-size:20px;margin:0 0 8px">Request blocked</h1><p>This request was blocked by the site's web application firewall because it matched attack patterns.</p><p style="color:#555d6c;font-size:13px">Reference ID: <code>{http.request.header.X-Cairnwall-Req-Id}</code><br>Protected by Cairnwall WAF</p></div></body></html>` 403
+		}
+	}
+}
