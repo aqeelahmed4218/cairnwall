@@ -39,7 +39,7 @@ SecAuditLog "{audit_path}"
     tuning = f"""# CRS tuning (overrides crs-setup.conf.example defaults)
 SecAction "id:900000,phase:1,pass,t:none,nolog,setvar:tx.blocking_paranoia_level={pl}"
 SecAction "id:900110,phase:1,pass,t:none,nolog,setvar:tx.inbound_anomaly_score_threshold={th},setvar:tx.outbound_anomaly_score_threshold=4"
-SecAction "id:900200,phase:1,pass,t:none,nolog,setvar:'tx.allowed_methods=GET HEAD POST OPTIONS PUT PATCH DELETE'"
+SecAction "id:900200,phase:1,pass,t:none,nolog,setvar:'tx.allowed_methods=|GET| |HEAD| |POST| |OPTIONS| |PUT| |PATCH| |DELETE|'"
 """
     before = ["# Allow-listed sources (decided by the control plane, header cannot be forged: Caddy strips it from clients)",
               'SecRule REQUEST_HEADERS:X-Cairnwall-Allow "@streq 1" "id:1000001,phase:1,pass,nolog,ctl:ruleEngine=Off"', ""]
