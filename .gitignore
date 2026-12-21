@@ -1,10 +1,10 @@
-bin/
-data/
-dist/
-engine/waf/generated/
+# Anchored to the repository root (a bare "data/" also matched js/data/ and broke the deploy).
+/bin/
+/data/
+/dist/
+/archive/
+/.claude/
+/engine/waf/generated/
 __pycache__/
 *.pyc
-
-.claude/
-archive/
 *.log

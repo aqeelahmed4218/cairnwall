@@ -6,5 +6,5 @@ engine/waf/generated/
 *.pyc
 .claude/
 .git/
-docs/
-archive/
+/docs/
+/archive/
