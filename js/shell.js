@@ -91,7 +91,7 @@ export function renderShell(root) {
     pill.querySelector('span').textContent = st ? (live ? 'ENGINE ONLINE' : 'EDGE DOWN') : 'NO ENGINE';
     pill.dataset.tip = st
       ? (live ? 'The Cairnwall edge (Caddy + Coraza + OWASP CRS) is inspecting traffic.' : 'The control plane is running but the Caddy + Coraza edge is not, so no traffic is being inspected.')
-      : 'No Cairnwall engine is serving this console (for example a static Netlify copy). Pages show "not connected".';
+      : 'No Cairnwall engine is serving this console. Pages show "not connected".';
     if (st) refreshPending();
   });
   engineStatus(true);

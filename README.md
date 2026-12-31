@@ -1,6 +1,17 @@
-# Cairnwall: AI-assisted Next-Generation WAF
+# Cairnwall: ML-assisted Web Application Firewall
 
 > **Mark the path. Hold the line.**
+
+Computer Security semester project, **MSIS 2k26, NUST**
+
+| Team member | Registration no. |
+|---|---|
+| Aqeel Ahmed | 580898 |
+| Muhammad Rohan Ahmed | 580633 |
+| Hanzala Jameel | 581329 |
+| Muhammad Usman | 583023 |
+
+**Live demo:** <https://cairnwall.onrender.com> (free hosting: the first visit can take up to a minute)
 
 Cairnwall is a working Web Application Firewall with a management console:
 
@@ -42,14 +53,11 @@ python -m server.run
 
 ## Deploy
 
-- **Real engine:** use `Dockerfile` on Render (`render.yaml`), Fly.io (`fly.toml`) or any Docker host. See [docs/DEPLOY.md](docs/DEPLOY.md).
-- **Static demo console only:** run `python scripts/build_static.py`, then drop `dist/` on Netlify. A static host cannot run a WAF, so there the Live Engine pages show "not connected".
-
-Routing is hash-based (`#/live`, `#/traffic?win=3600`), so no redirect rules are needed.
+Use the `Dockerfile` on Render (`render.yaml`) or any Docker host. See [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## What's inside
 
-Every console page works on real data from the running engine. Without an engine (for example a static copy), pages say "not connected" rather than showing invented data.
+Every console page works on real data from the running engine. Without an engine, pages say "not connected" rather than showing invented data.
 
 | Page | What it does |
 |---|---|
@@ -66,40 +74,29 @@ Every console page works on real data from the running engine. Without an engine
 | Reports | Period report as standalone HTML, events CSV export |
 | Settings, Documentation | Console preferences; product, engine, brand and design reference |
 
-The earlier simulated pages (EDR, antivirus, IDS/IPS, assets, applications and so on) were removed because no real engine sits behind them. Their code is kept in `archive/removed-pages/` (never served or deployed).
-
 Keyboard: `Ctrl K` (or `/`) opens the command palette and traffic search, `?` lists shortcuts, and `[` collapses the sidebar.
 
 ## Documentation
 
 - [docs/ENGINE.md](docs/ENGINE.md): the real WAF engine, ML model, learning loop, measured results and limits
 - [docs/BRAND.md](docs/BRAND.md): name rationale, availability findings, logo, palette, typography, voice
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): information architecture, screen inventory, target system architecture, tech recommendations, implementation plan
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): console structure, system architecture, technology and future work
 - [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md): tokens, components, data-visualisation rules, accessibility
 - [docs/DEPLOY.md](docs/DEPLOY.md): hosting
 
 ## Project layout
 
 ```
-index.html            entry point (theme is applied before first paint)
-netlify.toml          static hosting config + security headers
-assets/               favicon
-css/tokens.css        design tokens (light / dark / density)
-css/app.css           layout and component styles
-js/app.js             bootstrap + router outlet
-js/shell.js           sidebar, top bar, command palette, notifications, roles
-js/core/              store (state, RBAC, change workflow, live stream), router, utilities
-js/data/              taxonomies (OWASP, categories, MITRE) + deterministic seed dataset
-js/ui/                icons, components (DataTable, modal, drawer, toasts…), SVG charts, event inspector
-js/pages/             one lazy-loaded module per screen (live.js, learning.js, engine.js = real engine)
-js/core/api.js        client for the engine API
-engine/Caddyfile      edge: Caddy + Coraza + OWASP CRS + forward_auth to the ML scorer
-server/cairnwall/     control plane: ingest (audit log), ML (model, corpus, train), learning loop,
-                      enrichment/explanations, analytics, Coraza config generator, HTTP API
-server/demo_app.py    demo shop protected by the WAF (not intentionally vulnerable)
-server/run.py         supervisor that starts demo app + control plane + edge
-server/seed-model.json  model trained on the synthetic corpus
-tools/                attack_test.py (benchmark through the edge), traffic_gen.py
-scripts/build_static.py  builds dist/ for static hosting
-Dockerfile, render.yaml, fly.toml  cloud deployment
+engine/Caddyfile         edge: Caddy + Coraza + OWASP CRS + forward_auth to the ML scorer
+server/run.py            starts the demo app, control plane and edge together
+server/demo_app.py       demo shop protected by the WAF (not intentionally vulnerable)
+server/cairnwall/        control plane: log ingestion, explanations, analytics, incidents, posture,
+                         learning loop, Coraza config generator, HTTP API
+server/cairnwall/ml/     ML model: features, training corpus, training, benchmark
+server/seed-model.json   model trained on the synthetic corpus
+tools/                   attack_test.py (benchmark through the edge), traffic_gen.py
+index.html, css/, js/    console (plain ES modules, no build step); js/pages/ has one file per page
+assets/                  favicon
+docs/                    documentation
+Dockerfile, render.yaml  cloud deployment
 ```

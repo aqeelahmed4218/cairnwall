@@ -3,7 +3,7 @@
 import { store } from '../core/store.js';
 import { esc } from '../core/util.js';
 import { icon, logoMark, ICON_NAMES } from '../ui/icons.js';
-import { pageHead, tabs, bindTabs, badge, sev, simTag, aiTag, confirmedTag, confidence, kpi, toggle, progress, statusDot, empty, errorState, skeleton, toast, segmented, bindSegmented } from '../ui/components.js';
+import { pageHead, tabs, bindTabs, badge, sev, aiTag, confirmedTag, confidence, kpi, toggle, progress, statusDot, empty, errorState, skeleton, toast, segmented, bindSegmented } from '../ui/components.js';
 import { sparkline, donut, scoreRing } from '../ui/charts.js';
 import { NAV } from '../shell.js';
 import { setQuery } from '../core/router.js';
@@ -22,7 +22,7 @@ export function render(root, { query }) {
   const product = () => `
     <h2>What Cairnwall is</h2>
     <p>Cairnwall is a working <b>Web Application Firewall</b> with a management console. Caddy and <b>Coraza</b> enforce the <b>OWASP Core Rule Set</b> in front of your application, and a <b>local ML model</b> scores every request and feeds the blocking decision. Every detection is explained, and a human-supervised loop retrains the model and turns missed attacks and false positives into rule changes.</p>
-    <p>Every page in this console works on real data from the running engine. When the console is opened without an engine behind it (for example a static copy), pages say "not connected" instead of showing invented data.</p>
+    <p>Every page in this console works on real data from the running engine. When the console is opened without an engine behind it, pages say "not connected" instead of showing invented data.</p>
     <h2>Pages</h2>
     <table><thead><tr><th>Group</th><th>Screens</th></tr></thead><tbody>${NAV.map((g) => `<tr><td><b>${esc(g.group || 'Home')}</b></td><td>${g.items.map((i) => `<a href="${i.href}">${esc(i.label)}</a>`).join(' · ')}</td></tr>`).join('')}</tbody></table>
     <table><thead><tr><th>Screen</th><th>What you can do</th></tr></thead><tbody>
@@ -75,7 +75,7 @@ export function render(root, { query }) {
     <h2>Components</h2>
     <div class="grid g-2" style="margin-top:12px">
       <div class="card pad col gap-3"><b>Buttons</b><div class="row wrap"><button class="btn primary">Primary</button><button class="btn">Secondary</button><button class="btn ghost">Ghost</button><button class="btn danger">Danger</button><button class="btn ai">${icon('sparkle')}AI action</button><button class="btn" disabled>Disabled</button></div><div class="row wrap"><button class="btn sm">Small</button><button class="btn xs">Extra small</button>${segmented('demo', [{ value: 'a', label: 'Segment A' }, { value: 'b', label: 'B' }], 'a')}</div></div>
-      <div class="card pad col gap-3"><b>Badges & status</b><div class="row wrap">${badge('Neutral')}${badge('Good', 'good')}${badge('Warning', 'warning')}${badge('Serious', 'serious')}${badge('Critical', 'critical')}${badge('Info', 'info')}${badge('Accent', 'accent')}${badge('AI', 'ai')}${simTag()}</div><div class="row wrap">${sev('critical')}${sev('high')}${sev('medium')}${sev('low')}${statusDot('Healthy', 'good')}${statusDot('Degraded', 'warning')}</div></div>
+      <div class="card pad col gap-3"><b>Badges & status</b><div class="row wrap">${badge('Neutral')}${badge('Good', 'good')}${badge('Warning', 'warning')}${badge('Serious', 'serious')}${badge('Critical', 'critical')}${badge('Info', 'info')}${badge('Accent', 'accent')}${badge('AI', 'ai')}</div><div class="row wrap">${sev('critical')}${sev('high')}${sev('medium')}${sev('low')}${statusDot('Healthy', 'good')}${statusDot('Degraded', 'warning')}</div></div>
       <div class="card pad col gap-3"><b>AI vs confirmed</b><div class="ai-block small">${aiTag()} Dashed violet border, sparkle icon, confidence meter. ${confidence(0.82)}</div><div class="banner good small">${confirmedTag()} Solid border, check icon, analyst attribution.</div></div>
       <div class="card pad col gap-3"><b>Form controls</b><div class="row wrap"><input class="input" placeholder="Text input"><select class="select"><option>Select</option></select>${toggle('demo', true)}<input type="checkbox" class="checkbox" checked></div>${progress(64, 'warning')}</div>
       <div class="card pad"><b>Data visualisation</b><div class="row wrap mt-3" style="gap:20px">${scoreRing(86, { size: 110 })}${donut([{ label: 'A', value: 5, color: 'var(--s1)' }, { label: 'B', value: 3, color: 'var(--s2)' }, { label: 'C', value: 2, color: 'var(--s3)' }], { size: 110, thickness: 16, centerValue: '10' })}${sparkline([3, 5, 4, 8, 6, 9, 12, 10], { w: 140, h: 40 })}</div></div>
@@ -115,7 +115,7 @@ js/core/api.js            console ↔ engine API client</div>`;
 
   const engine = () => `
     <h2>The real enforcement engine</h2>
-    <p>Every console page reads from this engine. On static hosting (for example Netlify) there is no engine, so pages show "not connected".</p>
+    <p>Every console page reads from this engine. Without it, pages show "not connected".</p>
     <div class="code" style="white-space:pre">client ─▶ Caddy ─▶ forward_auth: Cairnwall ML scores URL + headers, IP allow/block lists
                  ─▶ Coraza WAF: OWASP Core Rule Set 4.x + Cairnwall ML rule + learned/custom rules
                  ─▶ protected application            (403 block page on attack)

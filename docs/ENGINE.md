@@ -1,9 +1,6 @@
 # Cairnwall engine: real WAF, local ML, supervised learning
 
-The console has two halves:
-
-- **Live Engine** pages (Live Monitor, Learning & Model, Engine & Rules) talk to a **real, running WAF**.
-- All other pages are the simulated product demo.
+Every console page reads from a **real, running WAF** through the control-plane API.
 
 ## Request path
 

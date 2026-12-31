@@ -1,5 +1,5 @@
 // Client for the Cairnwall control-plane API (real engine). Relative to the console URL, so it works
-// both at http://127.0.0.1:9000/ and behind Caddy at /cairnwall/. On static hosting (Netlify) there is
+// both at http://127.0.0.1:9000/ and behind Caddy at /cairnwall/. Without an engine there is
 // no API and every page falls back to a "not connected" state.
 
 import { esc } from './util.js';
@@ -46,7 +46,7 @@ export function notConnected(what = 'this view') {
   return `<div class="card">${`<div class="empty"><div class="empty-icon">${icon('plug', 'lg')}</div>
     <h4>No Cairnwall engine connected</h4>
     <p class="small" style="max-width:620px">${esc(what)} shows <b>real</b> data from a running Cairnwall engine (Caddy + Coraza + OWASP CRS + the local ML model).
-    This copy of the console has no engine behind it (for example a static copy on Netlify), so there is nothing to show. Cairnwall never displays invented data.</p>
+    This copy of the console has no engine behind it, so there is nothing to show. Cairnwall never displays invented data.</p>
     <p class="small" style="max-width:620px">Run the engine and open the console it serves: locally with <code>python -m server.run</code>, then <code>http://localhost:8080/cairnwall/</code>, or on your cloud deployment at <code>/cairnwall/</code>.</p>
     <a class="btn" href="#/docs?tab=engine">How the engine works</a></div>`}</div>`;
 }

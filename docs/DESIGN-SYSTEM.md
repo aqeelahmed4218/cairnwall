@@ -16,16 +16,16 @@ A live gallery of every component is in the app at **Documentation → Design sy
 
 | Component | Notes |
 |---|---|
-| Buttons | `primary`, default, `ghost`, `danger`, `ai`; sizes `sm`, `xs`; disabled-with-reason tooltip for RBAC |
+| Buttons | `primary`, default, `ghost`, `danger`, `ai`; sizes `sm`, `xs` |
 | Badges, severity marks, status dots | Colour is always paired with a text label or icon |
 | AI block / AI tag / Confirmed tag | **AI suggestions:** violet dashed border, sparkle icon, confidence meter. **Confirmed findings:** solid green check with analyst attribution |
 | KPI tile | Label, value, delta (good/bad direction aware), sparkline, help tooltip |
 | DataTable | Sort, search, pagination, expandable rows, multi-select with bulk actions, empty state, row click |
 | Tabs, segmented control, toggle, chips | Keyboard focusable; ARIA roles |
 | Modal, drawer, confirm dialog | Focus trap, `Esc` to close, return focus to the trigger; confirm supports typed confirmation and comments |
-| Popover/menu, toasts, tooltips | Toasts can carry an action ("Open Tuning") |
+| Popover/menu, toasts, tooltips | Toasts can carry an action |
 | Empty, error, loading (skeleton) states | Used by every page and the router |
-| Timeline, stepper, key-value list, code/diff | Incident timelines, approval diffs, raw HTTP |
+| Timeline, stepper, key-value list, code/diff | Incident timelines, generated config, raw HTTP |
 
 ## Data visualisation (`js/ui/charts.js`)
 
@@ -50,6 +50,6 @@ Hand-built SVG charts that follow these rules:
 
 ## Content rules
 
-- Label anything simulated (`Simulated` tag, banner in Integrations and Docs).
+- Never show invented data: without an engine, pages say "not connected".
 - Separate **AI suggestion** from **confirmed finding** everywhere.
-- Every enforcement change shows a diff, a justification, the risk and the approver before it takes effect.
+- Show the rule, the reason and the backtest before a suggested change is approved.

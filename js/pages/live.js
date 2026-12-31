@@ -132,6 +132,7 @@ export function render(root, { query }) {
     }
     cleanups.push(() => chartOffs.forEach((f) => f()));
     await Promise.all([loadOverview(), refreshEvents(true)]);
+    if (query.ev) openLiveEvent(query.ev, () => refreshEvents(true));   // deep link: #/live?ev=<event id>
     let n = 0;
     timer = setInterval(() => { if (paused || document.hidden) return; refreshEvents(false); if (++n % 5 === 0) loadOverview(); }, 3000);
   }

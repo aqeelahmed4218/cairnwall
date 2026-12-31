@@ -3,6 +3,9 @@
 /data/
 /dist/
 /archive/
+/team-notes/
+/Cairnwall-Submission/
+/Cairnwall-Submission.zip
 /.claude/
 /engine/waf/generated/
 __pycache__/

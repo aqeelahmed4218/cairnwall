@@ -1,5 +1,4 @@
-// Static reference catalogs used by the simulated data generator and the UI.
-// Everything here is descriptive metadata — no engine is actually running.
+// Static reference data used by the console: severities, categories, countries, modes.
 
 export const SEVERITIES = ['critical', 'high', 'medium', 'low'];
 export const SEV_LABEL = { critical: 'Critical', high: 'High', medium: 'Medium', low: 'Low', info: 'Info' };
@@ -88,7 +87,6 @@ export const COUNTRIES = {
   AE: { name: 'United Arab Emirates', lat: 24, lon: 54 },
 };
 
-// Where the protected applications are hosted (simulated tenant).
 export const HOME = { name: 'Frankfurt edge (primary)', lat: 50.1, lon: 8.7 };
 
 export const MODES = {

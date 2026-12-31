@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cairnwall: academic poster (A1)</title>
+<style>
+  @page { size: 594mm 841mm; margin: 0; }
+  :root {
+    --ink: #161a21; --ink2: #3d4452; --ink3: #6b7383; --line: #dfe3ea; --bg: #f5f6f8; --card: #fff;
+    --accent: #1f7a6d; --accent-d: #155e54; --accent-soft: #e2f1ee; --ai: #6a4ce2; --ai-soft: #efebfc;
+    --s1: #257de0; --s2: #f47230; --good: #0a8a1f; --crit: #c93334; --warn: #b77e00;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { height: 840mm; overflow: hidden; }
+  body { width: 594mm; height: 840mm; position: relative; background: var(--bg); color: var(--ink); font-family: "Segoe UI", "Segoe UI Variable", Inter, system-ui, sans-serif; font-size: 15.5pt; line-height: 1.36; -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden; }
+  .mono { font-family: "Cascadia Code", Consolas, "SF Mono", monospace; }
+  header { background: #12161d; color: #fff; padding: 16mm 20mm 13mm; display: grid; grid-template-columns: 1fr auto; gap: 14mm; align-items: center; }
+  .brand { display: flex; gap: 9mm; align-items: center; }
+  h1 { font-size: 52pt; line-height: 1.06; hyphens: none; margin: 0; letter-spacing: -0.5pt; font-weight: 700; }
+  h1 span { color: #57c7b4; }
+  .sub { font-size: 25pt; color: #c5cbd6; margin-top: 4mm; }
+  .team { text-align: right; font-size: 16.5pt; color: #dfe3ea; line-height: 1.5; }
+  .team b { color: #fff; font-size: 19pt; }
+  .team .uni { color: #57c7b4; font-weight: 600; font-size: 19pt; }
+  .strip { background: var(--accent); color: #fff; padding: 5mm 20mm; display: flex; justify-content: space-between; font-size: 19pt; align-items: center; }
+  .strip b { font-size: 21pt; color: #fff; }
+  main { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9mm; padding: 9mm 14mm 0; }
+  .col { display: flex; flex-direction: column; gap: 6.5mm; }
+  section { background: var(--card); border: 0.4mm solid var(--line); border-radius: 4mm; padding: 5.5mm 6.5mm; }
+  h2 { font-size: 23pt; margin: 0 0 3.5mm; color: var(--accent-d); display: flex; align-items: center; gap: 3mm; }
+  h2 .n { background: var(--accent); color: #fff; border-radius: 50%; width: 11mm; height: 11mm; display: inline-grid; place-items: center; font-size: 17pt; flex: none; }
+  h3 { font-size: 19pt; margin: 4mm 0 1.5mm; color: var(--ink); }
+  p { margin: 0 0 2.5mm; color: var(--ink2); }
+  ul, ol { margin: 0; padding-left: 7mm; color: var(--ink2); }
+  li { margin: 1.2mm 0; }
+  b, strong { color: var(--ink); }
+  .lead { font-size: 17pt; color: var(--ink); }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 2mm 0 4mm; }
+  .kpi { border-radius: 3mm; padding: 4mm; text-align: center; background: var(--bg); }
+  .kpi .v { font-size: 40pt; font-weight: 800; line-height: 1; }
+  .kpi .l { font-size: 13.5pt; color: var(--ink3); margin-top: 2mm; }
+  table { width: 100%; border-collapse: collapse; font-size: 15pt; }
+  th, td { text-align: left; padding: 2mm 2.5mm; border-bottom: 0.3mm solid var(--line); vertical-align: top; }
+  th { color: var(--ink3); font-weight: 600; font-size: 13pt; text-transform: uppercase; letter-spacing: .4pt; }
+  td.r, th.r { text-align: right; }
+  .tag { display: inline-block; font-size: 12.5pt; padding: .6mm 2.5mm; border-radius: 9mm; background: var(--accent-soft); color: var(--accent-d); font-weight: 600; }
+  .ai { background: var(--ai-soft); border: 0.4mm dashed #9f8cf0; border-radius: 3mm; padding: 4mm 5mm; }
+  .shot { width: 100%; border-radius: 2.5mm; border: 0.4mm solid var(--line); display: block; }
+  .cap { font-size: 12.5pt; color: var(--ink3); margin-top: 1.5mm; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .note { font-size: 13.5pt; color: var(--ink3); }
+  code { font-family: "Cascadia Code", Consolas, monospace; font-size: .9em; background: #eef1f5; padding: .2mm 1.5mm; border-radius: 1.5mm; color: var(--ink); }
+  footer { position: absolute; left: 0; right: 0; bottom: 0; background: #12161d; color: #c5cbd6; padding: 6mm 20mm; display: flex; justify-content: space-between; align-items: center; font-size: 16pt; }
+  footer b { color: #fff; }
+  .url { font-size: 23pt; color: #57c7b4; font-weight: 700; }
+  svg text { font-family: "Segoe UI", system-ui, sans-serif; }
+  .refs li { font-size: 12.5pt; margin: .8mm 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="34mm" height="34mm" viewBox="0 0 32 32" aria-label="Cairnwall logo" style="flex:none">
+      <rect x="3" y="21" width="26" height="7" rx="3.5" fill="#e9ebef"/>
+      <rect x="6" y="13.5" width="18" height="6" rx="3" fill="#e9ebef" opacity=".72"/>
+      <rect x="12" y="6.5" width="11" height="5.5" rx="2.75" fill="#e9ebef" opacity=".46"/>
+      <circle cx="26.5" cy="6.5" r="2.4" fill="#57c7b4"/>
+    </svg>
+    <div>
+      <h1><span>Cairnwall</span>: an ML-Assisted Web Application Firewall with Explainable Detection and Human&#8209;Supervised Learning</h1>
+      <div class="sub">OWASP CRS on Coraza + a local, explainable ML layer · real traffic, real blocking · deployed live</div>
+    </div>
+  </div>
+  <div class="team">
+    <div class="uni">MSIS 2k26 · NUST</div>
+    <div>Computer Security: semester project</div>
+    <div style="margin-top:3mm"><b>Aqeel Ahmed</b> · 580898</div>
+    <div><b>Muhammad Rohan Ahmed</b> · 580633</div>
+    <div><b>Hanzala Jameel</b> · 581329</div>
+    <div><b>Muhammad Usman</b> · 583023</div>
+  </div>
+</header>
+<div class="strip"><span><b>Result:</b> on a 136-request benchmark the OWASP rules alone blocked <b>87%</b> of attacks; rules + Cairnwall ML blocked <b>100%</b>, with <b>0</b> legitimate requests blocked.</span><span style="white-space:nowrap;margin-left:8mm">Live: <b>cairnwall.onrender.com</b></span></div>
+
+<main>
+  <!-- ========================== COLUMN 1 ========================== -->
+  <div class="col">
+    <section>
+      <h2><span class="n">1</span>Abstract</h2>
+      <p class="lead">Rule-based WAFs miss obfuscated attack variants, while purely ML-based WAFs are opaque and can be poisoned. <b>Cairnwall</b> combines both.</p>
+      <p>The OWASP Core Rule Set (CRS 4.x) runs on the Coraza engine, and a lightweight, <b>explainable</b> logistic-regression model scores every request inline. Its score joins CRS anomaly scoring through a header clients cannot forge. Every detection is explained in plain language, with rule evidence and the request fragments behind the ML score. A <b>human-supervised learning loop</b> turns analyst labels into retrained models (behind an evaluation gate), learned rules and narrowly scoped exclusions, all hot-reloaded into Coraza.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">2</span>Problem &amp; objectives</h2>
+      <ul>
+        <li><b>Evasion:</b> encodings, case mixing and SQL comments defeat fixed signatures.</li>
+        <li><b>False positives</b> push teams to disable whole rules.</li>
+        <li><b>Opaque ML</b> gives analysts a score but no reason, and self-training models can be <b>poisoned</b> by attackers.</li>
+      </ul>
+      <h3>Objectives</h3>
+      <ol>
+        <li>Real enforcement on a proven open-source engine, not a simulation.</li>
+        <li>Add ML that raises detection <b>without</b> raising false positives.</li>
+        <li>Explain every decision.</li>
+        <li>Learn from traffic safely, with a person approving every change.</li>
+        <li>Deploy publicly with a usable console.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2><span class="n">3</span>System architecture</h2>
+      <svg viewBox="0 0 640 590" width="100%">
+        <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3d4452"/></marker></defs>
+        <g font-size="17">
+          <rect x="190" y="8" width="260" height="50" rx="10" fill="#eef1f5" stroke="#c9cfd9"/><text x="320" y="40" text-anchor="middle" font-weight="600">Client (browser / attacker)</text>
+          <line x1="320" y1="58" x2="320" y2="92" stroke="#3d4452" stroke-width="2.5" marker-end="url(#a)"/>
+          <rect x="120" y="94" width="400" height="74" rx="10" fill="#e2f1ee" stroke="#1f7a6d" stroke-width="2"/>
+          <text x="320" y="124" text-anchor="middle" font-weight="700" fill="#155e54">Caddy edge</text>
+          <text x="320" y="152" text-anchor="middle" font-size="15" fill="#3d4452">strips internal X-Cairnwall-* headers from clients</text>
+          <line x1="320" y1="168" x2="320" y2="200" stroke="#3d4452" stroke-width="2.5" marker-end="url(#a)"/>
+          <rect x="120" y="202" width="400" height="82" rx="10" fill="#efebfc" stroke="#6a4ce2" stroke-width="2"/>
+          <text x="320" y="232" text-anchor="middle" font-weight="700" fill="#4b33b5">forward_auth → ML scorer (~1 ms)</text>
+          <text x="320" y="258" text-anchor="middle" font-size="15" fill="#3d4452">IP allow/block lists · score 0–100 + class</text>
+          <text x="320" y="277" text-anchor="middle" font-size="15" fill="#3d4452">returned as a trusted request header</text>
+          <line x1="320" y1="284" x2="320" y2="316" stroke="#3d4452" stroke-width="2.5" marker-end="url(#a)"/>
+          <rect x="120" y="318" width="400" height="104" rx="10" fill="#e2f1ee" stroke="#1f7a6d" stroke-width="2"/>
+          <text x="320" y="348" text-anchor="middle" font-weight="700" fill="#155e54">Coraza WAF engine</text>
+          <text x="320" y="374" text-anchor="middle" font-size="15" fill="#3d4452">OWASP CRS 4.x anomaly scoring (block at ≥ 5)</text>
+          <text x="320" y="394" text-anchor="middle" font-size="15" fill="#3d4452">+ Cairnwall ML rule (+5 when score ≥ 90)</text>
+          <text x="320" y="414" text-anchor="middle" font-size="15" fill="#3d4452">+ learned / custom rules and exclusions</text>
+          <line x1="250" y1="422" x2="190" y2="470" stroke="#3d4452" stroke-width="2.5" marker-end="url(#a)"/>
+          <line x1="390" y1="422" x2="450" y2="470" stroke="#c93334" stroke-width="2.5" marker-end="url(#a)"/>
+          <rect x="40" y="472" width="250" height="50" rx="10" fill="#eef1f5" stroke="#c9cfd9"/><text x="165" y="504" text-anchor="middle" font-weight="600">Protected app (allowed)</text>
+          <rect x="350" y="472" width="250" height="50" rx="10" fill="#fdecec" stroke="#c93334"/><text x="475" y="504" text-anchor="middle" font-weight="600" fill="#a32526">403 block page</text>
+          <rect x="40" y="540" width="560" height="46" rx="10" fill="#12161d"/><text x="320" y="570" text-anchor="middle" fill="#fff" font-size="15.5">audit log → control plane: explain · store · learn → console</text>
+        </g>
+      </svg>
+      <p class="note">Single Docker container: Caddy + Coraza + CRS, the Python control plane (standard library only, SQLite) and a demo shop. Deployed on Render.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">4</span>The ML layer</h2>
+      <ul>
+        <li><b>Normalise first:</b> layered URL / double-URL / <code>%uXXXX</code> / <code>\xNN</code> / HTML-entity decoding and lower-casing. SQL comments are removed, but the content of MySQL <code>/*!…*/</code> versioned comments is kept.</li>
+        <li><b>Features</b> hashed into 2<sup>18</sup> buckets: character 3–5-grams, tokens and bigrams, user-agent tokens, plus length, symbol density and number of encoding layers.</li>
+        <li><b>Model:</b> multinomial logistic regression over 8 classes (benign + SQLi, XSS, traversal, command injection, SSRF, Log4Shell/JNDI, SSTI), trained with AdaGrad in pure Python.</li>
+        <li><b>Seed data:</b> 18,100 synthetic requests from attack and benign grammars with evasions.</li>
+        <li>24.8k weights (1.4 MB) · 73 s training · 121 MB peak memory · about 1 ms per request.</li>
+      </ul>
+      <p class="note" style="margin-top:2mm">A linear model is chosen on purpose: every score decomposes into the request fragments that caused it.</p>
+    </section>
+  </div>
+
+  <!-- ========================== COLUMN 2 ========================== -->
+  <div class="col">
+    <section>
+      <h2><span class="n">5</span>Explainable detection</h2>
+      <img class="shot" src="img/event.jpg" alt="Event explanation drawer">
+      <div class="cap">A blocked SQL-injection request: plain-language explanation, impact, OWASP A03 / MITRE T1190 mapping, the CRS rule that matched (942100, libinjection), and the fragments behind the 100/100 ML score.</div>
+    </section>
+
+    <section>
+      <h2><span class="n">6</span>Human-supervised learning loop</h2>
+      <svg viewBox="0 0 640 400" width="100%">
+        <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f7a6d"/></marker></defs>
+        <g font-size="16" text-anchor="middle">
+          <rect x="10" y="10" width="190" height="62" rx="10" fill="#eef1f5" stroke="#c9cfd9"/><text x="105" y="37" font-weight="700">Traffic</text><text x="105" y="58" font-size="13.5" fill="#3d4452">CRS + ML decisions</text>
+          <rect x="225" y="10" width="190" height="62" rx="10" fill="#eef1f5" stroke="#c9cfd9"/><text x="320" y="37" font-weight="700">Labels</text><text x="320" y="58" font-size="13.5" fill="#3d4452">analyst + weak (CRS ≥ 10)</text>
+          <rect x="440" y="10" width="190" height="62" rx="10" fill="#efebfc" stroke="#6a4ce2"/><text x="535" y="37" font-weight="700" fill="#4b33b5">Retrain</text><text x="535" y="58" font-size="13.5" fill="#3d4452">separate process</text>
+          <rect x="440" y="118" width="190" height="62" rx="10" fill="#fff6dd" stroke="#b77e00"/><text x="535" y="145" font-weight="700" fill="#7a5300">Evaluation gate</text><text x="535" y="166" font-size="13.5" fill="#3d4452">must not be worse</text>
+          <rect x="225" y="118" width="190" height="62" rx="10" fill="#e2f1ee" stroke="#1f7a6d" stroke-width="2"/><text x="320" y="145" font-weight="700" fill="#155e54">Person promotes</text><text x="320" y="166" font-size="13.5" fill="#3d4452">or rolls back</text>
+          <path d="M200 41 H222" stroke="#1f7a6d" stroke-width="2.5" marker-end="url(#b)"/><path d="M415 41 H437" stroke="#1f7a6d" stroke-width="2.5" marker-end="url(#b)"/>
+          <path d="M535 72 V115" stroke="#1f7a6d" stroke-width="2.5" marker-end="url(#b)"/><path d="M440 149 H418" stroke="#1f7a6d" stroke-width="2.5" marker-end="url(#b)"/>
+          <path d="M225 149 H105 V75" stroke="#1f7a6d" stroke-width="2.5" fill="none" marker-end="url(#b)"/>
+          <rect x="10" y="222" width="300" height="80" rx="10" fill="#fdecec" stroke="#c93334"/><text x="160" y="250" font-weight="700" fill="#a32526">Missed attack labelled</text><text x="160" y="272" font-size="13.5" fill="#3d4452">→ regex rule from the ML fragment,</text><text x="160" y="291" font-size="13.5" fill="#3d4452">backtested on ~4,000 benign requests</text>
+          <rect x="330" y="222" width="300" height="80" rx="10" fill="#e5f5e8" stroke="#0a8a1f"/><text x="480" y="250" font-weight="700" fill="#0a6b19">False positive labelled</text><text x="480" y="272" font-size="13.5" fill="#3d4452">→ exclusion scoped to</text><text x="480" y="291" font-size="13.5" fill="#3d4452">one rule, one path, one parameter</text>
+          <rect x="120" y="330" width="400" height="56" rx="10" fill="#12161d"/><text x="320" y="363" fill="#fff" font-size="15">person approves → Coraza hot reload (auto-rollback)</text>
+          <path d="M160 302 V327" stroke="#3d4452" stroke-width="2" marker-end="url(#a)"/><path d="M480 302 V327" stroke="#3d4452" stroke-width="2" marker-end="url(#a)"/>
+        </g>
+      </svg>
+      <h3>Anti-poisoning safeguards</h3>
+      <ul>
+        <li><b>Never auto-label traffic as benign.</b> Otherwise an attacker could teach the model to trust their attacks.</li>
+        <li>Weak labels: malicious only, capped at 25 per source IP.</li>
+        <li><b>Gate:</b> benchmark recall and false-positive rate (±1 pt) and 20% held-out analyst labels must not get worse.</li>
+        <li>Auto-promotion is off by default, and every action is audited.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="n">7</span>Analyst console: 13 real pages</h2>
+      <div class="grid2">
+        <div><img class="shot" src="img/incident.jpg" alt="Incident"><div class="cap">Incidents from detected campaigns: workflow, timeline, containment.</div></div>
+        <div><img class="shot" src="img/posture.jpg" alt="Posture"><div class="cap">Posture score from real config, model quality and traffic.</div></div>
+        <div><img class="shot" src="img/waymark.jpg" alt="Waymark AI"><div class="cap">Waymark: plain-English questions answered locally from recorded events.</div></div>
+        <div><img class="shot" src="img/overview.jpg" alt="Overview"><div class="cap">Overview: health, attack mix, review queue.</div></div>
+      </div>
+      <p class="note" style="margin-top:3mm">Also: Live Monitor, Traffic Analytics, Learning &amp; Model, Engine &amp; Rules, Rule Builder (backtest before deploy), System Health, Reports, Settings, Docs.</p>
+    </section>
+    <section>
+      <h2 style="font-size:20pt">References</h2>
+      <ol class="refs">
+        <li>OWASP Core Rule Set v4, coreruleset.org</li>
+        <li>OWASP Coraza WAF, coraza.io; Caddy web server, caddyserver.com</li>
+        <li>OWASP Top 10:2021, owasp.org/Top10</li>
+        <li>MITRE ATT&amp;CK, attack.mitre.org (T1190, T1059, T1083)</li>
+        <li>I. Ristić, <i>ModSecurity Handbook</i>, 2nd ed., Feisty Duck, 2017</li>
+        <li>B. Biggio, F. Roli, "Wild patterns: Ten years after the rise of adversarial machine learning," <i>Pattern Recognition</i>, 84, 2018</li>
+        <li>CVE-2021-44228 (Log4Shell), nvd.nist.gov</li>
+      </ol>
+    </section>
+  </div>
+
+  <!-- ========================== COLUMN 3 ========================== -->
+  <div class="col">
+    <section>
+      <h2><span class="n">8</span>Results</h2>
+      <p>The hand-written benchmark has <b>85 public attack payloads</b> in 7 families and <b>51 legitimate requests</b>, including tricky ones (O'Brien, "select a plan", &lt;3, code in support tickets). It is sent through the running edge by <code>tools/attack_test.py</code>.</p>
+      <div class="kpis">
+        <div class="kpi"><div class="v" style="color:var(--s1)">87%</div><div class="l">attacks blocked<br>OWASP CRS alone</div></div>
+        <div class="kpi"><div class="v" style="color:var(--accent)">100%</div><div class="l">attacks blocked<br>CRS + Cairnwall ML</div></div>
+        <div class="kpi"><div class="v" style="color:var(--good)">0%</div><div class="l">legitimate requests<br>blocked (both)</div></div>
+      </div>
+      <h3>Detection by attack family</h3>
+      <svg viewBox="0 0 640 400" width="100%">
+        <g font-size="15">
+          <rect x="190" y="6" width="16" height="16" rx="3" fill="#257de0"/><text x="212" y="20">OWASP CRS alone</text>
+          <rect x="380" y="6" width="16" height="16" rx="3" fill="#1f7a6d"/><text x="402" y="20">CRS + Cairnwall ML</text>
+          <g stroke="#e3e7ee"><line x1="190" y1="34" x2="190" y2="378"/><line x1="272.5" y1="34" x2="272.5" y2="378"/><line x1="355" y1="34" x2="355" y2="378"/><line x1="437.5" y1="34" x2="437.5" y2="378"/><line x1="520" y1="34" x2="520" y2="378"/></g>
+          <g fill="#6b7383" font-size="13" text-anchor="middle"><text x="190" y="396">0%</text><text x="272.5" y="396">25%</text><text x="355" y="396">50%</text><text x="437.5" y="396">75%</text><text x="520" y="396">100%</text></g>
+        </g>
+        <g font-size="15" id="bars"></g>
+      </svg>
+      <table style="margin-top:3mm">
+        <thead><tr><th>Configuration</th><th class="r">Attacks blocked</th><th class="r">Legit blocked</th></tr></thead>
+        <tbody>
+          <tr><td>CRS 4.30, PL1, threshold 5 (local)</td><td class="r">74 / 85</td><td class="r">0 / 51</td></tr>
+          <tr><td><b>CRS + ML</b>, block at score ≥ 90 (local)</td><td class="r"><b>85 / 85</b></td><td class="r"><b>0 / 51</b></td></tr>
+          <tr><td><b>Live on Render</b> (CRS 4.31 + ML)</td><td class="r"><b>85 / 85</b></td><td class="r"><b>0 / 51</b></td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:2mm">CRS alone missed 5 of 13 command injections, 2 of 12 traversals and 2 of 10 SSRF, plus single SQLi and SSTI cases, all caught by ML.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">9</span>Learning loop: tested on the real engine</h2>
+      <table>
+        <tbody>
+          <tr><td><span class="tag">Missed attack</span></td><td>Command injection allowed with ML off → labelled → learned rule <code>\/bin\/bash</code> approved → a <b>different</b> variant was blocked, while <code>/binoculars</code> still passed.</td></tr>
+          <tr><td><span class="tag">False positive</span></td><td>A legitimate message mentioning <code>&lt;script&gt;</code> tags was blocked → labelled benign → exclusion for 3 XSS rules on <code>/contact</code>, field <code>message</code> only → message allowed, while a real XSS payload in the same field was still blocked.</td></tr>
+          <tr><td><span class="tag">Gate</span></td><td>Retrained candidates whose benchmark FP rate rose to 2% <b>failed the gate</b> and were not promoted.</td></tr>
+          <tr><td><span class="tag">Speed</span></td><td>Edge latency ≈ 20 ms locally, unchanged while retraining (training runs in a separate process).</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2><span class="n">10</span>Limitations &amp; future work</h2>
+      <ul>
+        <li>The benchmark is small (136 requests), and the benign generator was adjusted once after seeing its false positives: results are <b>indicative</b>.</li>
+        <li>The seed model is trained on <b>synthetic</b> data. Real accuracy grows only with labelled traffic.</li>
+        <li>ML scores request bodies after the decision; CRS inspects bodies inline.</li>
+        <li>Out of a WAF's scope: OWASP A02 (cryptography) and A04 (insecure design). No rate limiting yet (A07).</li>
+        <li><b>Next:</b> evaluate on public datasets (e.g. CSIC 2010), inline body scoring, rate limiting, multi-user four-eyes approvals, adversarial-robustness testing, persistent storage.</li>
+      </ul>
+    </section>
+
+    <section style="background:#12161d;color:#e9ebef;border-color:#12161d">
+      <h2 style="color:#57c7b4"><span class="n">11</span>Conclusion</h2>
+      <p style="color:#dfe3ea">An explainable ML layer added to a mature rule engine closed the gap rules left open (87% → 100% on our benchmark) without a single false positive. Keeping a person in the loop and gating every model reduces the risk of poisoning when learning from live traffic.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <span>Try it: <span class="url">cairnwall.onrender.com</span> · click the attack links on the shop's home page</span>
+  <span><b>MSIS 2k26 · NUST</b> · Aqeel Ahmed · Muhammad Rohan Ahmed · Hanzala Jameel · Muhammad Usman</span>
+</footer>
+
+<script>
+  // Per-family detection (from tools/attack_test.py, local CRS 4.30 run): blocked / sent
+  const data = [["SQL injection", 14, 15], ["Cross-site scripting", 15, 15], ["Path traversal", 10, 12], ["Command injection", 8, 13],
+                ["SSRF", 8, 10], ["Log4Shell / JNDI", 12, 12], ["Template injection", 7, 8]];
+  const g = document.getElementById('bars');
+  const x0 = 190, w = 330, rowH = 48, y0 = 40;
+  const ns = 'http://www.w3.org/2000/svg';
+  const el = (t, a, txt) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; g.appendChild(e); return e; };
+  data.forEach(([name, crs, n], i) => {
+    const y = y0 + i * rowH;
+    el('text', { x: 180, y: y + 24, 'text-anchor': 'end', 'font-size': 15, fill: '#161a21' }, name);
+    const a = crs / n, bw = 18;
+    el('rect', { x: x0, y: y + 4, width: Math.max(2, w * a - 2), height: bw, rx: 4, fill: '#257de0' });
+    el('text', { x: x0 + w * a + 6, y: y + 18, 'font-size': 13, fill: '#3d4452' }, `${Math.round(a * 100)}% (${crs}/${n})`);
+    el('rect', { x: x0, y: y + 24, width: w - 2, height: bw, rx: 4, fill: '#1f7a6d' });
+    el('text', { x: x0 + w + 6, y: y + 38, 'font-size': 13, fill: '#3d4452' }, `100%`);
+  });
+</script>
+</body>
+</html>

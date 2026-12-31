@@ -1,4 +1,4 @@
-# Architecture, information architecture and plan
+# Architecture
 
 ## 1. Information architecture
 
@@ -23,8 +23,6 @@ Platform
 
 The command palette (`Ctrl K`) searches pages and actions, and turns any text, IP or path into a search of real traffic in the Live Monitor.
 
-Pages from the original concept that had no real engine behind them were removed: WAF dashboard, applications, policies, event explorer, tuning, EDR, antivirus, IDS/IPS, assets, integrations and administration. Their functions either live in the pages above or would need separate security products. The code is kept in `archive/removed-pages/`.
-
 ## 2. Screen inventory
 
 | Screen | Purpose | Backed by |
@@ -32,68 +30,48 @@ Pages from the original concept that had no real engine behind them were removed
 | Overview | One-glance status and review queue | `/api/overview`, `/api/health`, `/api/suggestions`, `/api/model`, `/api/events` |
 | Live Monitor | Investigate and label traffic | `/api/events`, `/api/events/{id}`, `/api/events/{id}/label`, `/api/attackers`, `/api/campaigns`, `/api/anomalies`, `/api/iplists` |
 | Traffic Analytics | Understand traffic shape | `/api/traffic` |
+| Incidents | Group and respond to attacks | `/api/incidents`, `/api/incidents/{id}` |
+| Posture & OWASP | Measure protection | `/api/posture` |
+| Waymark AI | Question the recorded data | `/api/assistant/ask`, `/api/assistant/briefing` |
 | Learning & Model | Improve detection safely | `/api/model`, `/api/model/retrain`, `/api/model/{v}/promote`, `/api/suggestions`, `/api/test` |
 | Engine & Rules | Configure enforcement | `/api/config`, `/api/rules`, `/api/iplists`, `/api/audit` |
 | Rule Builder | Author rules safely | `/api/rules/meta`, `/api/rules/backtest`, `/api/rules` |
 | System Health | Operate the deployment | `/api/health`, `/api/engine/reload` |
 | Reports | Communicate results | `/api/report`, `/api/events` |
 
-## 3. Target system architecture (production)
+## 3. System architecture
 
 ```
-Clients ─TLS─▶ Edge nodes: Envoy/Caddy + Coraza (SecLang) + OWASP CRS 4.x + Cairnwall rule packs
-                 │ events (OTLP / JSON)                       ▲ signed, versioned policy bundles
-                 ▼                                            │
-           Pipeline (Vector → Kafka/Redpanda) ─▶ OpenSearch (hot) ─▶ object storage (cold)
-                 │
-                 ▼
-   Correlation service ◀── Suricata / Zeek sensors · Wazuh + osquery agents · ClamAV / YARA · CrowdSec · MISP
-                 │
-                 ▼
-   Control-plane API (policies, approvals, RBAC, audit log, reports) ◀─▶ Waymark AI service
-                 │                                                        (retrieval over events/rules;
-                 ▼                                                         read-only tools; outputs are
-           Cairnwall Console (web)                                         proposals, never writes)
+client ─▶ Caddy edge ─▶ forward_auth ─▶ control plane /ml/check  (ML score, IP lists)
+                     ─▶ Coraza WAF: OWASP CRS 4.x + Cairnwall ML rule + custom/learned rules
+                     ─▶ protected application, or a 403 block page
+Coraza JSON audit log ─▶ control plane (Python) ─▶ SQLite ─▶ HTTP API ─▶ console
 ```
 
 Design principles:
 
-- **Policy as data:** versioned and signed, with every change carrying author, approver and diff.
-- **The AI has no write path:** it can only create *proposals*, which pass through the same approval queue as human changes.
-- **Open-source engines sit behind adapters,** so components can be upgraded or swapped independently. The Integrations screen shows license, version and health for each.
+- **The rule engine stays in charge.** The ML score is one more input to CRS anomaly scoring.
+- **A person approves changes.** Suggested rules, exclusions and retrained models are proposals until someone approves them. Automatic promotion exists but is off by default.
+- **Bad configurations roll back.** If Coraza rejects a generated configuration, the previous one is restored.
+- **Every change is recorded** in the audit log.
 
-## 4. Technology recommendations
+See [ENGINE.md](ENGINE.md) for the request path, the model and the learning loop.
 
-| Layer | Recommendation |
+## 4. Technology
+
+| Layer | Used |
 |---|---|
-| Frontend | React 19 + TypeScript, Vite, TanStack Router/Query/Table, Radix primitives, ECharts or visx, Storybook for the design system |
-| Realtime | Server-Sent Events or WebSocket for the event stream; server-side aggregation for charts |
-| API | Go or Rust control plane; OpenAPI-typed REST; Postgres for config/audit; OpenSearch for events |
-| WAF engine | Coraza (Go, SecLang-compatible) embedded in Envoy or Caddy; OWASP CRS 4.x |
-| Auth | OIDC/SAML SSO, SCIM, server-enforced RBAC, signed audit log |
-| AI | LLM with retrieval over tenant data, tool calls restricted to read-only queries, outputs logged with prompt/version/confidence, human-in-the-loop for all changes |
-| Quality | Vitest, Playwright end-to-end tests, axe-core accessibility checks in CI, visual regression tests |
+| Edge and WAF | Caddy 2 with coraza-caddy, OWASP CRS 4.x |
+| Control plane | Python standard library, SQLite |
+| ML | Logistic regression written in pure Python |
+| Console | Plain JavaScript modules and hand-built SVG charts, no build step |
+| Access | HTTP basic auth (one administrator), custom-header check against CSRF |
+| Deployment | One Docker container, hosted on Render |
 
-## 5. Implementation plan
+## 5. Future work
 
-1. **Prototype (this repo):** validate IA, workflows and visual language with stakeholders.
-2. **Design system:** port the tokens and components to a React library with Storybook and accessibility tests.
-3. **WAF core (MVP):**
-   - Coraza edge build.
-   - Policy bundle compiler.
-   - Event pipeline.
-   - Screens: WAF Dashboard, Applications, Policies & Approvals, Rules and Event Explorer.
-4. **Tuning and posture:** false-positive grouping, exceptions with expiry, OWASP mapping and posture scoring.
-5. **Waymark AI (advisory):** event explanations and NL search first, then recommendations, always through approvals.
-6. **Supporting modules:** IDS/IPS (Suricata), EDR (Wazuh/osquery/Velociraptor), AV (ClamAV/YARA), then correlation and incidents.
-7. **Enterprise:** SSO/SCIM, multi-tenant isolation, reporting/compliance packs, HA and multi-region.
-
-## 6. Prototype implementation notes
-
-- **Stack:** zero-dependency vanilla ES modules, so it can be hosted anywhere without a build. Pages are lazy-loaded via `import()`.
-- **Data:** `js/data/seed.js` generates a deterministic dataset with a seeded PRNG, and `js/core/store.js` holds the state.
-  - Change-request workflow: `requestChange` → `decideChange` → `applyChange`.
-  - RBAC: `can(permission)`.
-  - Live event generator.
-  - Persistence in localStorage.
-- **Custom rule tester:** really evaluates your conditions against stored events in the browser, with simplified SQLi/XSS heuristics.
+- Evaluate on public datasets such as CSIC 2010.
+- Score request bodies with the ML model before the decision.
+- Add rate limiting against brute-force attacks.
+- Support several users, with a second person approving changes.
+- Move to persistent storage and more than one edge node.
